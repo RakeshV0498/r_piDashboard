@@ -1,0 +1,15 @@
+services:
+  pidash:
+    build: .
+    container_name: pidash
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Required. Set in a .env file next to this file: PIDASH_PASSWORD=...
+      PIDASH_PASSWORD: ${PIDASH_PASSWORD:?Set PIDASH_PASSWORD in .env}
+      # Optional: signs login cookies. Defaults to the password.
+      PIDASH_SECRET: ${PIDASH_SECRET:-}
+    volumes:
+      # Holds the SQLite database, known_hosts and the SSH keys (./data/keys)
+      - ./data:/data
